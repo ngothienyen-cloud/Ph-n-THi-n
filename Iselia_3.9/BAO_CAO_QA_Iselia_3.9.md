@@ -54,6 +54,7 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 | MAJOR | 4 | Các bảng regex | Nhãn trong Worldbook lệch hoa thường hoặc khác từ nên ô trống (chủ soái, gắn kết, sinh mệnh cá thể, tiêu điểm…) | Thêm bộ chuẩn hóa nhãn |
 | MAJOR | 2 | 27 regex | findRegex chỉ bắt thẻ tiếng Trung | Bắt cả thẻ tiếng Việt và tiếng Trung |
 | MINOR | 6 | Khung nội dung | Địa danh dính chữ `VươngquốcAlbion` | Giữ khoảng trắng |
+| MINOR | 3 | Thẻ địa điểm (regex 23) | `Walheim`, `Cảng Krohn` không có ảnh, chỉ `Valheim`, `Cảng Kroon` có | Thêm hai tên vào cùng ảnh |
 | MINOR | 7 | Script 4, 14 | Câu dịch sai nghĩa | Dịch lại |
 
 ## 3. Thay đổi trên Worldbook (tệp gốc giữ nguyên)
