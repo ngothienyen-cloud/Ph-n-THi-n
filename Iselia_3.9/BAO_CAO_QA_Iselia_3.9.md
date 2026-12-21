@@ -21,19 +21,9 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
   - thiếu đoạn riêng cho Tiền Truyện hoặc IF: 70, 73–75, 77, 79, 80.
 
 **[MAJOR] [Hạng mục 6]**
-**[Vị trí]** Trang mở đầu (regex 22)
-**[Mô tả lỗi]** Đã đối chiếu với mã nguồn 3.9 (`ayunsama/iseria-ui`, commit 7666499). Trang Việt chạy được nhưng vẫn là nền 3.7. Bản gốc có thêm khoảng 3.500 dòng, 61.400 chữ Hán. Còn thiếu:
-  - hệ thống Đặc Tính Nghề Nghiệp: xem, tự viết, đổ ngẫu nhiên, dùng điểm nâng tới cấp 5 (riêng kho đặc tính chiếm khoảng 41.700 chữ Hán);
-  - 5 thẻ kịch bản có năm bắt đầu và khóa Mức Căng Thẳng, dòng thời gian tự đặt;
-  - bộ khởi đầu riêng cho Tiền Truyện: đồng đội, mẫu dựng sẵn, địa điểm, 4 vị thần yếu, giao diện theo tuyến;
-  - đồng đội và tinh linh mới, chủng tộc 械灵, nghề 驭械术士, cây kỹ năng làm lại của 魔兽使 và 邪术师, kho trang bị Truyền Thuyết;
-  - tự tính tuổi theo ngày sinh, chặn lưu nhân vật rỗng, điểm khởi đầu của DLC dưới lòng đất.
-**[Đề xuất sửa]** Dịch và trộn thành một đợt riêng. Cho tới lúc đó, đặc tính nghề nghiệp do script 4 tự cấp khi vào truyện.
-
-**[MAJOR] [Hạng mục 6]**
 **[Vị trí]** Cửa sổ nổi 3 trong 1 (script 7), bảng chiến đấu (regex 12)
 **[Mô tả lỗi]** Bản Việt là nền 3.7. Bản gốc 3.9 có thêm đấu trường PVE, Sảnh Anh Hùng mới (khoảng 21.600 chữ Hán) và thanh HP, tô màu trạng thái trong bảng chiến đấu.
-**[Đề xuất sửa]** Trộn cùng đợt với trang mở đầu. Ba phần hiện có vẫn dùng được.
+**[Đề xuất sửa]** Dịch và trộn thành đợt sau. Ba phần hiện có vẫn dùng được.
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Tên riêng trong Worldbook
@@ -67,6 +57,21 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 | MINOR | 6 | Khung nội dung | Địa danh dính chữ `VươngquốcAlbion` | Giữ khoảng trắng |
 | MINOR | 3 | Thẻ địa điểm (regex 23) | `Walheim`, `Cảng Krohn` không có ảnh, chỉ `Valheim`, `Cảng Kroon` có | Thêm hai tên vào cùng ảnh |
 | MINOR | 7 | Script 4, 14 | Câu dịch sai nghĩa | Dịch lại |
+
+### Trang mở đầu (regex 22) đã lên 3.9
+
+Trang này dựng lại từ mã gốc 3.9. Phần chữ trùng 3.7 giữ bản dịch cũ, phần mới dịch thêm: kho đặc tính của 36 nghề, thẻ kịch bản, bộ Tiền Truyện, đồng đội, Anh Linh, trang bị, cây kỹ năng.
+
+| Mức | Hạng mục | Vị trí | Lỗi | Đã sửa |
+|---|---|---|---|---|
+| MAJOR | 6 | 5 Anh Linh: Gemini, Claude, ChatGPT, Mabel, Alice Liddell | Trang gọi `Anh Linh/…`, worldbook đặt `Anh linh/…`, nên không bật đúng mục | Dùng đúng tên trong worldbook, thêm tên này vào regex 18 |
+| MAJOR | 6 | Chuyển từ tuyến IF sang Tiền Truyện (lỗi có sẵn ở bản gốc) | Các mục thế lực, địa điểm bị bộ lọc IF tắt mà không bật lại | Khôi phục trước khi bật Tiền Truyện |
+| MAJOR | 6 | Cờ Tiền Truyện | Bản gốc chỉ ghi `前传DLC` và để lại giá trị false | Ghi và xóa cả `前传DLC` lẫn `Tiền Truyện DLC` |
+| MINOR | 7 | Kỹ năng Khe Nứt Vực Sâu, Độ Không Tuyệt Đối, Thần Thủ Hộ và vài kỹ năng khác | Khoảng cách bị vỡ (“R305 thước”, “R20 Vùng ... thước”) | Sửa theo số của bản gốc |
+| MINOR | 7 | Thần Phao Mạt Vương·Blurup | 庇护 dịch thành “Tỳ Hưu” | “Che Chở” |
+| MINOR | 3 | Tên riêng trong trang | Ulcan/Urkan, Dorlheim, Kalandia, Behe/Beebaa, Mesalia, Long Dực, feet | Vulcan, Dorrheim, Calantia, Be Be, Messalia, Long Duệ, thước |
+
+Các mục còn lại có khác bản gốc: Trình kích hoạt kỷ nguyên không bị tắt ở tuyến IF; ô Tên tự lấy tên persona.
 
 ## 3. Thay đổi trên Worldbook (tệp gốc giữ nguyên)
 
@@ -192,3 +197,18 @@ Script 13 gửi kèm bảng xúc xắc bảo AI viết macro (`@roll`, `@dmg`…
 - Bản đồ định vị đúng các địa danh thử; địa điểm lạ thì không đánh dấu.
 - 14 script chạy thử trong trình duyệt giả lập, 13 không lỗi. Cửa sổ nổi 3 trong 1 chưa thử được vì cần tải pinia, klona, zod từ mạng.
 - **Chưa thử trong SillyTavern thật.**
+
+### Trang mở đầu 3.9
+
+Chạy cùng thao tác trên trang gốc tiếng Trung và trang Việt trong Chromium rồi so kết quả:
+
+- 22 thẻ kịch bản và mẫu dựng sẵn: giống nhau.
+- 27 nghề: số đặc tính trong kho và cây kỹ năng giống nhau.
+- 153 phép thử ràng buộc chủng tộc, nghề, tín ngưỡng, địa điểm: giống nhau.
+- Tạo 6 nhân vật (1497, năm tùy chọn, Tiền Truyện 880 và 889, IF 1800, dưới lòng đất): cấu trúc và số liệu giống nhau. Khác duy nhất ở cách viết 归零 thành “về 0”.
+- Schema nhận cả 6 nhân vật. Bốn trường phụ (ngày sinh, địa điểm giáng lâm, thời kỳ, bối cảnh thân phận) không có trong schema, bản gốc cũng không khai báo.
+- Bật tắt 5 DLC và tuyến chính: worldbook đổi đúng mục. 17 Anh Linh đều bật đúng mục.
+- Đặc tính: đổ lại, rút, thay, nâng, hạ, gỡ, tự viết, lưu rồi tải lại đều chạy.
+- 40 đoạn mã không lỗi cú pháp. Không còn chữ Hán trên màn hình.
+
+Chưa chạy trong SillyTavern thật.
