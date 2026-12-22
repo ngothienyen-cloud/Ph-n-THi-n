@@ -358,3 +358,12 @@ Chưa chạy trong SillyTavern thật.
 - Dựng lại bước định dạng tin nhắn bằng mã của SillyTavern 1.20.1, áp lên 15 regex có giao diện: không còn regex nào lỗi cú pháp. Trước khi sửa chỉ regex 22 (trang mở đầu) lỗi.
 - Trang mở đầu sau bước đó: 21 nút "Xem chỉ số chi tiết" đang hiện đều mở được (bản cũ: 0), 8 thẻ, bật tắt DLC, khóa địa điểm và gửi khế ước đều chạy.
 - Tùy chọn "Auto-fix Markdown" của SillyTavern phải **tắt** (mặc định đã tắt). Khi bật, nó chèn ký tự vào mã và làm hỏng gần hết giao diện.
+
+### Phông chữ tiếng Việt
+
+| Mức | Hạng mục | Vị trí | Lỗi | Đã sửa |
+|---|---|---|---|---|
+| MAJOR | 2 | Khung chính văn (regex 8) và 14 regex giao diện khác, script 7, 11 | Danh sách phông ưu tiên phông Trung Quốc hoặc phông không chắc có tiếng Việt; dấu sắc, huyền tách khỏi chữ (`đầu`, `sắt`) | Đưa Noto Serif (dự phòng Palatino Linotype, Times New Roman) hoặc Be Vietnam Pro (dự phòng Segoe UI) lên đầu; phông cũ giữ ở cuối |
+| MINOR | 2 | Thẻ Quyền Năng (regex 5) | Chữ "Quyền" tràn dấu niêm tròn | Thu nhỏ chữ |
+
+Đã thử với một phông giả lập mắc đúng lỗi này: bản cũ dùng phông lỗi, bản mới dùng Noto Serif. Chưa xác định được tên phông thật trên máy người dùng.
