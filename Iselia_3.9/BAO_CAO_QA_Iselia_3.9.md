@@ -17,9 +17,9 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 **[Đề xuất sửa]** Chỉnh vai trò trong Xưởng Cấu Trúc, thẻ Kỹ năng & áo nghĩa.
 
 **[MINOR] [Hạng mục 3]**
-**[Vị trí]** Tên riêng trong Worldbook
-**[Mô tả lỗi]** Vulcan còn bị viết là `Urkan` ở mục 277, 280, 282, 318, 321 (10 chỗ). Mục 345 liệt kê 65 địa danh, bản Trung có 78.
-**[Đề xuất sửa]** Chọn một cách viết rồi thay toàn bộ. Tên mục `[DLC] …` phải giữ khớp với trang mở đầu.
+**[Vị trí]** Worldbook 345
+**[Mô tả lỗi]** Mục 345 liệt kê 65 địa danh, bản Trung có 78.
+**[Đề xuất sửa]** Bổ sung 13 địa danh còn thiếu nếu cần thẻ ảnh cho chúng.
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Lời mở đầu 2 (Tiên Dân Thức Tỉnh), `Tuổi`
@@ -63,6 +63,7 @@ Trang này dựng lại từ mã gốc 3.9. Phần chữ trùng 3.7 giữ bản 
 | MAJOR | 6 | 5 Anh Linh: Gemini, Claude, ChatGPT, Mabel, Alice Liddell | Trang gọi `Anh Linh/…`, worldbook đặt `Anh linh/…`, nên không bật đúng mục | Dùng đúng tên trong worldbook, thêm tên này vào regex 18 |
 | MAJOR | 6 | Chuyển từ tuyến IF sang Tiền Truyện (lỗi có sẵn ở bản gốc) | Các mục thế lực, địa điểm bị bộ lọc IF tắt mà không bật lại | Khôi phục trước khi bật Tiền Truyện |
 | MAJOR | 6 | Cờ Tiền Truyện | Bản gốc chỉ ghi `前传DLC` và để lại giá trị false | Ghi và xóa cả `前传DLC` lẫn `Tiền Truyện DLC` |
+| MAJOR | 6 | Nghề Tế Tư (nghề chính và kiêm nghề) | Mã tìm chữ `Vulkan` còn ô địa điểm gửi `Vulcan·…`, nên Tế Tư bị xóa ở mọi địa điểm, kể cả Vulcan. **Các bản giao trước có lỗi này và phép thử cũ đã bỏ sót** | Đổi thành `Vulcan`; thử lại 80 địa điểm, khóa đúng ở tất cả |
 | MINOR | 7 | Kỹ năng Khe Nứt Vực Sâu, Độ Không Tuyệt Đối, Thần Thủ Hộ và vài kỹ năng khác | Khoảng cách bị vỡ (“R305 thước”, “R20 Vùng ... thước”) | Sửa theo số của bản gốc |
 | MINOR | 7 | Thần Phao Mạt Vương·Blurup | 庇护 dịch thành “Tỳ Hưu” | “Che Chở” |
 | MINOR | 3 | Tên riêng trong trang | Ulcan/Urkan, Dorlheim, Kalandia, Behe/Beebaa, Mesalia, Long Dực, feet | Vulcan, Dorrheim, Calantia, Be Be, Messalia, Long Duệ, thước |
@@ -297,6 +298,18 @@ Cách làm cần biết:
 - Sửa thêm: bộ dò tiểu thế giới ở 317–319 chỉ nhận "Lục Địa Mê Mê", trong khi trang mở đầu gửi "Đại Lục Be Be", nên mô tả đại lục chính không được rút gọn. Nay nhận cả hai.
 - Tiếng kêu "be be" của cừu giữ nguyên. Tên cũ vẫn được mã nhận ra để ván lưu cũ chạy tiếp.
 - Thử trong Chromium: bật tắt hai DLC đổi đúng 7/7 mục mỗi bên, không sinh mục trùng; 4 địa điểm Be Be đều được nhận.
+
+### Thống nhất Vulcan
+
+| UID | Mục | Số chỗ đổi |
+|---|---|---|
+| 277 | Ma vật BOSS/Cổ Thụ Nguyên Huyết | 2 |
+| 280 | Ma Vật BOSS/Az · Terra | 3 |
+| 282 | Ma Vật BOSS/Vũ Xà Chấn Địa | 2 |
+| 318 | [Xem nhanh khu vực] | 2 |
+| 321 | [Trình kích hoạt kỷ nguyên] Ba tuyến: Chính tuyến 1497/Chung Yên IF/Tiền truyện 880 | 1 |
+
+Ngoài Worldbook: `Vulkan`, `Ulkan` ở trang mở đầu và `Urkan` ở cửa sổ nổi (3 thẻ quái) cũng đổi thành Vulcan. Định danh nội bộ `ulkan` của bản đồ giữ nguyên vì chỉ mã dùng.
 
 ## 4. Phép kiểm đã chạy
 
