@@ -18,7 +18,7 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Tên riêng trong Worldbook
-**[Mô tả lỗi]** Một tên có nhiều cách viết: Messalia (58 lần) / Mesalia (24), Walheim (22) / Valheim (2), Selana (4) / Selena (4), Đại Viêm Vương Triều / Long Triều, Mê Mê / Be Be / Mie Mie / Miên Miên. Mục 345 liệt kê 65 địa danh, bản Trung có 78.
+**[Mô tả lỗi]** Một tên có nhiều cách viết: Selana (4) / Selena (4), Đại Viêm Vương Triều / Long Triều, Mê Mê / Be Be / Mie Mie / Miên Miên. Mục 345 liệt kê 65 địa danh, bản Trung có 78.
 **[Đề xuất sửa]** Chọn một cách viết rồi thay toàn bộ. Tên mục `[DLC] …` phải giữ khớp với trang mở đầu.
 
 **[MINOR] [Hạng mục 3]**
@@ -251,6 +251,23 @@ Cách làm cần biết:
 - Bản rút gọn khi ở xa ghép từ chính các dòng bạn đã dịch. Bản Trung có vài dòng "Vị trí" không kèm tên nơi; bản Việt thêm dòng tên ngay phía trên. Dòng bị cắt cụt ở bản Trung được giữ trọn hoặc ngắt ở cuối câu.
 - Từ khóa địa điểm nhận cả các cách viết khác nhau (Messalia/Mesalia, Walheim/Valheim). Khi chưa có địa điểm, mục xuất bản đầy đủ như bản gốc.
 - "执棋阶" (mục 44) dịch là "bậc Chấp Kỳ". Worldbook chưa có cách gọi thống nhất, cần bạn xác nhận.
+
+### Thống nhất tên Messalia, Walheim
+
+| UID | Mục | Số chỗ đổi |
+|---|---|---|
+| 10 | Tuyến chính hiện tại · Chương 5 | 1 Messalia |
+| 29 | Địa Điểm/Vulcan | 8 Messalia; thêm từ khóa Tân Messalia |
+| 54 | Thế lực/Hợp Chúng Thành Bang Calantia | 1 Messalia |
+| 173 | Nhân vật/Marco Oriani | 1 Messalia |
+| 262 | Mê cung/Đế quốc Oldenan/Địa Mạch Cương Hạch | 1 Walheim; thêm từ khóa Địa hạ Walheim |
+| 318 | [Xem nhanh khu vực] | 4 Messalia |
+| 321 | [Trình kích hoạt kỷ nguyên] Ba tuyến: Chính tuyến 1497/Chung Yên IF/Tiền truyện 880 | 3 Messalia |
+| 345 | Hình ảnh CG | 1 Walheim |
+| 349 | [mvu_update] Quy tắc cập nhật biến | 5 Messalia |
+
+- Đổi theo ngoài Worldbook: ô chọn nơi giáng lâm ở trang mở đầu, script 14 (tính quãng đường) và script 9 (dò tin tức).
+- Cách viết cũ `Mesalia`, `Valheim` chỉ còn trong phần dò tên của mã, bảng ảnh và từ khóa (mục 29, 54, 58, 262, 321; regex 23; script 8, 10, 14), để ván lưu cũ vẫn được nhận ra.
 
 ## 4. Phép kiểm đã chạy
 
