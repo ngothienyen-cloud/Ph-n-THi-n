@@ -1,6 +1,6 @@
 # Báo cáo QA: Đại lục Iselia 3.9
 
-Phạm vi: lời mở đầu, regex, script và metadata được cập nhật lên 3.9. Worldbook là bản dịch của bạn, chỉ sửa các chỗ làm hỏng tính năng (liệt kê ở mục 3).
+Phạm vi: lời mở đầu, regex, script và metadata được cập nhật lên 3.9. Worldbook là bản dịch của bạn: chỉ sửa các chỗ làm hỏng tính năng và chèn thêm phần 3.9 còn thiếu ở 44 mục (liệt kê ở mục 3).
 
 ## 1. Kết quả theo QA Prompt (trạng thái sau khi sửa)
 
@@ -11,15 +11,6 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 - `[Hạng mục 5]` Không phát hiện lỗi.
 - `[Hạng mục 7]` Không phát hiện lỗi ở phần giao diện đang bật.
 
-**[MAJOR] [Hạng mục 6]**
-**[Vị trí]** Worldbook: 28, 33, 35–39, 42–48, 52, 54, 56, 58, 60, 62, 64, 66, 70, 71, 73–75, 77, 79, 80, 223, 298, 305
-**[Mô tả lỗi]** Bản dịch còn là nội dung 3.7 nên thiếu các đoạn đổi theo năm, theo vị trí hoặc theo tuyến của 3.9. Không gây lỗi, nhưng nhân vật ở năm 1440 vẫn nhận mô tả của năm 1497, và mục luôn xuất bản đầy đủ.
-**[Đề xuất sửa]** Dịch bổ sung các đoạn đó từ bản Trung 3.9:
-  - thiếu khối "Lịch sử theo thời kỳ" (◆历史局势): 28, 29, 33, 35–39, 42–48;
-  - thiếu bản rút gọn khi ở xa (远景简档): 29–32, 34, 40, 41, 43–50, 52–54, 56, 58, 60, 62, 64, 66, 69–71;
-  - thiếu đoạn tuổi và giai đoạn của NPC theo năm: 298, 305; thiếu bản rút gọn: 223;
-  - thiếu đoạn riêng cho Tiền Truyện hoặc IF: 70, 73–75, 77, 79, 80.
-
 **[MINOR] [Hạng mục 7]**
 **[Vị trí]** Đấu trường trong cửa sổ nổi (script 7), nhập từ bản lưu
 **[Mô tả lỗi]** Bộ đoán vai trò chiêu thức dựa vào từ khóa nên đôi khi đoán sai, ví dụ Long Tức thành trị liệu (vì có chữ "hồi phục 1 lần"), Đại Trị Liệu thành độc. Quy tắc này lấy nguyên từ bản gốc. Chỉ ảnh hưởng trận mô phỏng, không đụng biến của ván chơi.
@@ -27,13 +18,18 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Tên riêng trong Worldbook
-**[Mô tả lỗi]** Một tên có nhiều cách viết: Messalia (43 lần) / Mesalia (20), Walheim (15) / Valheim (2), Selana (4) / Selena (4), Đại Viêm Vương Triều / Long Triều, Mê Mê / Be Be / Mie Mie / Miên Miên. Mục 345 liệt kê 65 địa danh, bản Trung có 78.
+**[Mô tả lỗi]** Một tên có nhiều cách viết: Messalia (58 lần) / Mesalia (24), Walheim (22) / Valheim (2), Selana (4) / Selena (4), Đại Viêm Vương Triều / Long Triều, Mê Mê / Be Be / Mie Mie / Miên Miên. Mục 345 liệt kê 65 địa danh, bản Trung có 78.
 **[Đề xuất sửa]** Chọn một cách viết rồi thay toàn bộ. Tên mục `[DLC] …` phải giữ khớp với trang mở đầu.
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Lời mở đầu 2 (Tiên Dân Thức Tỉnh), `Tuổi`
 **[Mô tả lỗi]** Giá trị `0 (Tuổi sinh lý…)` bị schema đổi thành `0`. Bản gốc cũng vậy.
 **[Đề xuất sửa]** Ghi `20` nếu muốn thanh trạng thái hiện tuổi sinh lý.
+
+**[MINOR] [Hạng mục 3]**
+**[Vị trí]** Worldbook 47, 54, 70, nhánh Tiền Truyện (lỗi có sẵn ở bản Trung)
+**[Mô tả lỗi]** Mục 70 ghi khởi nghĩa kháng thuế ở Messalia nổ ra năm 880; mục 47 và 54 ghi chiến tranh độc lập bắt đầu năm 889. Bản Việt dịch đúng nguyên văn.
+**[Đề xuất sửa]** Chọn một mốc, rồi sửa mục còn lại.
 
 ## 2. Lỗi đã sửa ngoài Worldbook
 
@@ -199,6 +195,63 @@ Ghi chú: 21 mục chỉ có từ khóa tiếng Trung (UID 10, 11, 12, 13, 14, 1
 
 Script 13 gửi kèm bảng xúc xắc bảo AI viết macro (`@roll`, `@dmg`…). Các giao thức xúc xắc 324–326, 329, 331, 332 trong Worldbook vẫn dạy cách tung tay, không bị sửa. Nếu AI trộn hai cách, hãy tắt script 13.
 
+### Phần 3.9 dịch bổ sung (44 mục)
+
+Chỉ chèn thêm, lời dịch cũ giữ nguyên. Ngoại lệ: ở 298 và 305, các dòng tuổi, đẳng cấp, cấp độ được đổi từ số cố định sang tính theo năm.
+
+| UID | Mục | Phần thêm |
+|---|---|---|
+| 28 | Địa điểm/Hãn Quốc Urgot | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 29 | Địa Điểm/Vulcan | ◆Cục diện lịch sử theo 3 mốc niên đại; bản rút gọn khi ở xa |
+| 30 | Địa điểm/Vân Trung Bí Cảnh | bản rút gọn khi ở xa |
+| 31 | Địa điểm/Di Tích Tiên Dân | bản rút gọn khi ở xa |
+| 32 | Địa Điểm/Kaitan | bản rút gọn khi ở xa |
+| 33 | Địa điểm/Hợp Chúng Thành Bang Calantia | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 34 | Địa điểm/Eresson | bản rút gọn khi ở xa |
+| 35 | Địa điểm/Dorrheim | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 36 | Địa điểm/Đế quốc Oldenan | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 37 | Địa điểm/Niflheim | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 38 | Địa Điểm/Silvantir | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 39 | Địa điểm/Neretin | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 40 | Địa điểm/Tẫn Uyên | bản rút gọn khi ở xa |
+| 41 | Địa điểm/Lục Hoa Chi Đình | bản rút gọn khi ở xa |
+| 42 | Địa Điểm/Bang Liên Ethel | ◆Cục diện lịch sử theo 7 mốc niên đại |
+| 43 | Địa điểm/Morgana | ◆Cục diện lịch sử theo 7 mốc niên đại; bản rút gọn khi ở xa |
+| 44 | Địa điểm/Arcana | ◆Cục diện lịch sử theo 7 mốc niên đại; nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 45 | Địa điểm/Vương quốc Albion/Đông Cảnh | ◆Cục diện lịch sử theo 7 mốc niên đại; nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 46 | Địa điểm/Vương quốc Albion/Bắc Cảnh | ◆Cục diện lịch sử theo 7 mốc niên đại; nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 47 | Địa điểm/Vương quốc Albion/Nam Cảnh | ◆Cục diện lịch sử theo 7 mốc niên đại; nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 48 | Địa điểm/Vương quốc Albion/Tây Cảnh | ◆Cục diện lịch sử theo 7 mốc niên đại; nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 49 | Địa điểm/Sương Khung | bản rút gọn khi ở xa |
+| 50 | Địa điểm/Lân Hoang | bản rút gọn khi ở xa |
+| 52 | Thế lực/Hãn Quốc Urgot | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 53 | Thế Lực/Vulcan/Đế Quốc Chủng Thằn Lằn | bản rút gọn khi ở xa |
+| 54 | Thế lực/Hợp Chúng Thành Bang Calantia | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 56 | Thế lực/Dorrheim | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 58 | Thế lực/Đế quốc Oldenan | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 60 | Thế lực/Niflheim | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 62 | Thế Lực/Silvantir | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 64 | Thế lực/Neretin | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 66 | Thế Lực/Bang Liên Ethel | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 69 | Thế lực/Vương quốc Albion | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 70 | Thế lực/Vương quốc Albion/Mạch lịch sử | nhánh Tiền Truyện 880 (đầy đủ + rút gọn); bản rút gọn khi ở xa |
+| 71 | Thế lực/Vương quốc Albion/Bí khố | bản rút gọn khi ở xa |
+| 73 | Tổ chức/Thánh Quang Thần Giáo Hội | nhánh IF Kỷ Nguyên Chung Yên và Tiền Truyện 880 |
+| 74 | Tổ chức/Chư Thần Điện Thành Bang | nhánh Tiền Truyện 880 |
+| 75 | Tổ chức/Quân Thần Điện Đế Quốc | nhánh Tiền Truyện 880 |
+| 77 | Tổ chức/Tháp Đồng Hồ | nhánh Tiền Truyện 880 |
+| 79 | Tổ chức/Thương hội xuyên quốc gia | nhánh Tiền Truyện 880 |
+| 80 | Tổ chức/Hội Ma Nữ | nhánh IF Kỷ Nguyên Chung Yên và Tiền Truyện 880 |
+| 223 | Đồ Đằng Chư Thần | phần mô tả sáu Đồ Đằng Thần, quy tắc chung, bản rút gọn, nhánh IF |
+| 298 | [DLC] Đại Viêm Vương Triều/NPC Chính | tuổi, năm sinh, đẳng cấp, chỉ số và giai đoạn cuộc đời theo năm cho 5 NPC |
+| 305 | [DLC] Đại Lục Be Be/NPC Chính | tuổi, năm sinh, đẳng cấp, chỉ số và giai đoạn cuộc đời theo năm cho 3 NPC |
+
+Cách làm cần biết:
+
+- Bản rút gọn khi ở xa ghép từ chính các dòng bạn đã dịch. Bản Trung có vài dòng "Vị trí" không kèm tên nơi; bản Việt thêm dòng tên ngay phía trên. Dòng bị cắt cụt ở bản Trung được giữ trọn hoặc ngắt ở cuối câu.
+- Từ khóa địa điểm nhận cả các cách viết khác nhau (Messalia/Mesalia, Walheim/Valheim). Khi chưa có địa điểm, mục xuất bản đầy đủ như bản gốc.
+- "执棋阶" (mục 44) dịch là "bậc Chấp Kỳ". Worldbook chưa có cách gọi thống nhất, cần bạn xác nhận.
+
 ## 4. Phép kiểm đã chạy
 
 - JSON và PNG (`chara`, `ccv3`) đọc lại trùng nhau; 369 mục, UID khớp bản Trung.
@@ -206,7 +259,11 @@ Script 13 gửi kèm bảng xúc xắc bảo AI viết macro (`@roll`, `@dmg`…
 - Dựng 31 mẫu thẻ viết theo khuôn của Worldbook trong Chromium. 29 mẫu hiện đủ; 2 mẫu còn lại do bộ thử (chiến thuật chỉ hiện với bầy có trí khôn; văn bản nằm ngoài khối giao diện).
 - 9 lời mở đầu qua schema: không mất trường nào.
 - Tạo nhân vật trọn quy trình ở trang mở đầu, năm 1497 và năm 880. Ba trường mô tả phụ (Địa điểm giáng lâm, Thời kỳ, Bối cảnh thân phận) không được schema lưu, chỉ có trong đoạn văn gửi AI.
-- Worldbook: 208 mục có mã được so nhánh với bản Trung ở nhiều năm và tuyến. Số mục lệch giảm từ 130 xuống 35, đều do nội dung chưa dịch hoặc diễn đạt khác.
+- Worldbook: 208 mục có mã được so nhánh với bản Trung ở nhiều năm và tuyến. Số mục lệch giảm từ 130 xuống 2 (291 và 315), do diễn đạt khác.
+- 47 mục liên quan phần bổ sung: chạy 114 tình huống (14 năm từ 1405 đến 1500, 32 địa điểm ở chính tuyến, năm 880 và IF), không lỗi mã. 5 mục còn lệch: 29, 43, 53 nhận thêm tên địa điểm mà bản Trung bỏ sót; 298, 305 bị ẩn khi bật cả IF lẫn Tiền Truyện, do điều kiện có sẵn trong bản của bạn.
+- Niên đại: 15 mục, số dòng và mọi số năm khớp bản Trung.
+- So với bản trước: đúng 44 mục đổi, chỉ đổi trường nội dung.
+- Dung lượng 47 mục đó nếu bật hết, nhân vật ở Canterbury: từ khoảng 320.000 xuống 180.000 ký tự; năm 880 từ 236.000 xuống 79.000.
 - Script 10 và 12: 17 phép thử đạt. Script 13: 13 phép thử đạt (tiên công, trúng đích, sát thương, trị liệu, hạ gục, nghỉ dài, quốc chiến). Worldbook đọc trạng thái thế giới: 10/10.
 - Bản đồ định vị đúng các địa danh thử; địa điểm lạ thì không đánh dấu.
 - 14 script chạy thử trong trình duyệt giả lập, không lỗi. Riêng cửa sổ nổi thử với pinia, klona, zod nạp từ bản cục bộ; khi chơi, script vẫn cần mạng tới jsDelivr để tải ba thư viện này và ảnh nhân vật.
