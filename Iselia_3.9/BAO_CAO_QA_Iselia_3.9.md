@@ -63,6 +63,7 @@ Trang này dựng lại từ mã gốc 3.9. Phần chữ trùng 3.7 giữ bản 
 | MAJOR | 6 | 5 Anh Linh: Gemini, Claude, ChatGPT, Mabel, Alice Liddell | Trang gọi `Anh Linh/…`, worldbook đặt `Anh linh/…`, nên không bật đúng mục | Dùng đúng tên trong worldbook, thêm tên này vào regex 18 |
 | MAJOR | 6 | Chuyển từ tuyến IF sang Tiền Truyện (lỗi có sẵn ở bản gốc) | Các mục thế lực, địa điểm bị bộ lọc IF tắt mà không bật lại | Khôi phục trước khi bật Tiền Truyện |
 | MAJOR | 6 | Cờ Tiền Truyện | Bản gốc chỉ ghi `前传DLC` và để lại giá trị false | Ghi và xóa cả `前传DLC` lẫn `Tiền Truyện DLC` |
+| BLOCKER | 2 | Trang mở đầu trong SillyTavern | Mã trang không chạy: mọi nút chết, HP đứng ở 0. Trong mã có cụm ba dấu backtick và thực thể `&#39;`, SillyTavern xử lý chúng trước khi trang chạy nên vỡ cú pháp. **Các bản nhúng trang 3.9 trước đây đều dính, phép thử cũ mở trang trực tiếp nên không thấy** | Viết các ký tự đó dạng `\x60`, `\x26`; thử trên trang đã đi qua bộ xử lý của SillyTavern 1.20.1 |
 | MAJOR | 6 | Nghề Tế Tư (nghề chính và kiêm nghề) | Mã tìm chữ `Vulkan` còn ô địa điểm gửi `Vulcan·…`, nên Tế Tư bị xóa ở mọi địa điểm, kể cả Vulcan. **Các bản giao trước có lỗi này và phép thử cũ đã bỏ sót** | Đổi thành `Vulcan`; thử lại 80 địa điểm, khóa đúng ở tất cả |
 | MINOR | 7 | Kỹ năng Khe Nứt Vực Sâu, Độ Không Tuyệt Đối, Thần Thủ Hộ và vài kỹ năng khác | Khoảng cách bị vỡ (“R305 thước”, “R20 Vùng ... thước”) | Sửa theo số của bản gốc |
 | MINOR | 7 | Thần Phao Mạt Vương·Blurup | 庇护 dịch thành “Tỳ Hưu” | “Che Chở” |
@@ -351,3 +352,9 @@ Chạy cùng thao tác trên trang gốc tiếng Trung và trang Việt trong Ch
 - So với thẻ đợt trước: chỉ script 7 và regex 12 thay đổi.
 
 Chưa chạy trong SillyTavern thật.
+
+### Kiểm tra qua bộ xử lý của SillyTavern
+
+- Dựng lại bước định dạng tin nhắn bằng mã của SillyTavern 1.20.1, áp lên 15 regex có giao diện: không còn regex nào lỗi cú pháp. Trước khi sửa chỉ regex 22 (trang mở đầu) lỗi.
+- Trang mở đầu sau bước đó: 21 nút "Xem chỉ số chi tiết" đang hiện đều mở được (bản cũ: 0), 8 thẻ, bật tắt DLC, khóa địa điểm và gửi khế ước đều chạy.
+- Tùy chọn "Auto-fix Markdown" của SillyTavern phải **tắt** (mặc định đã tắt). Khi bật, nó chèn ký tự vào mã và làm hỏng gần hết giao diện.
