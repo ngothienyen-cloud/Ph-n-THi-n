@@ -385,3 +385,13 @@ Thử 9 dạng tin nhắn qua đủ chuỗi regex và bộ định dạng của 
 | MAJOR | 2 | Khung chính văn (regex 8) | Khung ép màu chữ của chủ đề lên cả giấy tờ do AI vẽ: chữ sáng trên giấy sáng ở 4 chủ đề tối, chữ tối trên nền tối ở 2 chủ đề sáng | Đoạn văn theo màu của tờ giấy; giấy nền sáng không khai màu thì dùng chữ nâu đậm; phông trong giấy cũng đổi sang phông đủ tiếng Việt |
 
 Phép thử nay có cả bước macro và bộ lọc CSS của SillyTavern 1.20.1. Chỗ chữ có độ tương phản dưới 4,5: trước 40, sau 0 (6 chủ đề, 3 kiểu giấy).
+
+### Mất thanh trạng thái (MVU)
+
+| Mức | Hạng mục | Vị trí | Lỗi | Đã sửa |
+|---|---|---|---|---|
+| BLOCKER | 2 | Regex 1 "Dọn chú thích HTML" (lỗi có sẵn từ bản Trung) | Gỡ từng dấu rào mã riêng lẻ, nên có thể xóa dấu mở mà giữ dấu đóng khi AI hoặc preset đặt HTML trong rào. Mọi khối phía sau lệch cặp: khung đen, chữ `html`, `CSS ERROR`, thanh trạng thái không lên | Giữ nguyên cả cặp hoặc gỡ cả cặp |
+| MAJOR | 2 | Mọi khối giao diện của thẻ | Dùng chung loại rào ba dấu backtick với AI và preset nên bị ghép nhầm | Đổi sang rào `~~~`; mã thanh trạng thái không còn dấu backtick |
+| MINOR | 2 | Mã trong các bảng giao diện | Thực thể như `&quot;` bị SillyTavern giải mã trước khi chạy | Viết dạng `\x26` |
+
+Thử 18 dạng tin nhắn có khối HTML của preset: trước khi sửa 12 dạng mất thanh trạng thái, sau khi sửa 0. Nếu preset tự chèn một dấu rào lẻ sau regex của thẻ, ba dấu backtick có thể còn hiện ra chữ, nhưng thanh trạng thái vẫn lên.
