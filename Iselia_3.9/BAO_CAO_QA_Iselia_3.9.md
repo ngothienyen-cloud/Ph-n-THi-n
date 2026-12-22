@@ -18,7 +18,7 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Tên riêng trong Worldbook
-**[Mô tả lỗi]** Một tên có nhiều cách viết: Selana (4) / Selena (4), Đại Viêm Vương Triều / Long Triều, Mê Mê / Be Be / Mie Mie / Miên Miên. Mục 345 liệt kê 65 địa danh, bản Trung có 78.
+**[Mô tả lỗi]** Vulcan còn bị viết là `Urkan` ở mục 277, 280, 282, 318, 321 (10 chỗ). Mục 345 liệt kê 65 địa danh, bản Trung có 78.
 **[Đề xuất sửa]** Chọn một cách viết rồi thay toàn bộ. Tên mục `[DLC] …` phải giữ khớp với trang mở đầu.
 
 **[MINOR] [Hạng mục 3]**
@@ -268,6 +268,35 @@ Cách làm cần biết:
 
 - Đổi theo ngoài Worldbook: ô chọn nơi giáng lâm ở trang mở đầu, script 14 (tính quãng đường) và script 9 (dò tin tức).
 - Cách viết cũ `Mesalia`, `Valheim` chỉ còn trong phần dò tên của mã, bảng ảnh và từ khóa (mục 29, 54, 58, 262, 321; regex 23; script 8, 10, 14), để ván lưu cũ vẫn được nhận ra.
+
+### Thống nhất Selena, Đại Viêm Long Triều, Be Be
+
+| UID | Tên mục cũ | Tên mục mới | Đổi nội dung |
+|---|---|---|---|
+| 105 | Nhân vật/Selana Walker (Tàn Tro Rạng Đông) | Nhân vật/Selena Walker (Tàn Tro Rạng Đông) | có |
+| 219 | Chủng tộc/Phả hệ loài rồng | (giữ tên) | có |
+| 297 | [DLC] Đại Viêm Vương Triều | [DLC] Đại Viêm Long Triều | không |
+| 298 | [DLC] Đại Viêm Vương Triều/NPC Chính | [DLC] Đại Viêm Long Triều/NPC Chính | không |
+| 299 | [DLC] Đại Viêm Vương Triều/Cốt Truyện Biến Động | [DLC] Đại Viêm Long Triều/Cốt Truyện Biến Động | có |
+| 300 | [DLC] Đại Viêm Vương Triều/Mạch Lạc Lịch Sử | [DLC] Đại Viêm Long Triều/Mạch Lạc Lịch Sử | không |
+| 301 | [DLC] Đại Viêm Vương Triều/Chi Tiết Khu Vực | [DLC] Đại Viêm Long Triều/Chi Tiết Khu Vực | không |
+| 302 | [DLC] Đại Viêm Vương Triều/Viêm Tổ | [DLC] Đại Viêm Long Triều/Viêm Tổ | không |
+| 303 | [DLC] Đại Viêm Vương Triều/Viêm Mạch Long Duệ | [DLC] Đại Viêm Long Triều/Viêm Mạch Long Duệ | không |
+| 304 | [DLC] Đại Lục Mê Mê | [DLC] Đại Lục Be Be | có |
+| 306 | [DLC] Đại lục Mie Mie/Ma vương Ô Vân | [DLC] Đại Lục Be Be/Ma vương Ô Vân | có |
+| 307 | [DLC] Đại Lục Miên Miên/Mạch Lạc Lịch Sử | [DLC] Đại Lục Be Be/Mạch Lạc Lịch Sử | không |
+| 308 | [DLC] Đại Lục Mie Mie/Cừu Mie Mie | [DLC] Đại Lục Be Be/Cừu Be Be | không |
+| 309 | [DLC] Đại Lục Miên Miên/Quốc Gia | [DLC] Đại Lục Be Be/Quốc Gia | có |
+| 317 | [Tổng cương thế giới] | (giữ tên) | có |
+| 318 | [Xem nhanh khu vực] | (giữ tên) | có |
+| 319 | [Xem nhanh NPC] | (giữ tên) | có |
+| 321 | [Trình kích hoạt kỷ nguyên] Ba tuyến: Chính tuyến 1497/Chung Yên IF/Tiền truyện 880 | (giữ tên) | có |
+
+- Selana Walker (塞拉娜, năm 1497) và Selena Corvo (赛琳娜, năm 880) là hai nhân vật. Sau khi đổi, cả hai cùng tên Selena, phân biệt bằng họ.
+- Đổi theo: tên mục DLC trong trang mở đầu, biến `setvar`/`getvar` ở 299 và 321, bảng ảnh ở regex 25.
+- Sửa thêm: bộ dò tiểu thế giới ở 317–319 chỉ nhận "Lục Địa Mê Mê", trong khi trang mở đầu gửi "Đại Lục Be Be", nên mô tả đại lục chính không được rút gọn. Nay nhận cả hai.
+- Tiếng kêu "be be" của cừu giữ nguyên. Tên cũ vẫn được mã nhận ra để ván lưu cũ chạy tiếp.
+- Thử trong Chromium: bật tắt hai DLC đổi đúng 7/7 mục mỗi bên, không sinh mục trùng; 4 địa điểm Be Be đều được nhận.
 
 ## 4. Phép kiểm đã chạy
 
