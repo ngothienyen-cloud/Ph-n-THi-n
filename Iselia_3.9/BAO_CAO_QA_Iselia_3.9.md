@@ -367,3 +367,13 @@ Chưa chạy trong SillyTavern thật.
 | MINOR | 2 | Thẻ Quyền Năng (regex 5) | Chữ "Quyền" tràn dấu niêm tròn | Thu nhỏ chữ |
 
 Đã thử với một phông giả lập mắc đúng lỗi này: bản cũ dùng phông lỗi, bản mới dùng Noto Serif. Chưa xác định được tên phông thật trên máy người dùng.
+
+### Khối mã lộ ra trong tin nhắn (`CSS ERROR`, chữ `html`, khung đen)
+
+| Mức | Hạng mục | Vị trí | Lỗi | Đã sửa |
+|---|---|---|---|---|
+| BLOCKER | 2 | Bảng kết toán chiến đấu (regex 12), trang mở đầu (regex 22) | Bản Việt thiếu dòng trống quanh hàng rào mã, bản Trung có. Khi AI viết thẻ kết toán ngay sau chữ trên cùng dòng, thụt lề, hoặc hai thẻ liền nhau, mọi khối mã phía sau bị ghép lệch: hiện chữ `html`, khung đen, `CSS ERROR`, thanh trạng thái không lên | Trả lại dòng trống trước và sau cho mọi regex giao diện |
+| MINOR | 1 | Script 5 (thông báo biến trong Console) | Chữ dính: "Thêm mớiVật Phẩm" | Thêm dấu cách, dấu câu Việt |
+
+Thử 9 dạng tin nhắn qua đủ chuỗi regex và bộ định dạng của SillyTavern: trước khi sửa 4 dạng lộ mã, sau khi sửa 0.
+
