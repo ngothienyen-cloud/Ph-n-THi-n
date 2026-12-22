@@ -377,3 +377,11 @@ Chưa chạy trong SillyTavern thật.
 
 Thử 9 dạng tin nhắn qua đủ chuỗi regex và bộ định dạng của SillyTavern: trước khi sửa 4 dạng lộ mã, sau khi sửa 0.
 
+### Cuộn da không mở, chữ mờ trên giấy
+
+| Mức | Hạng mục | Vị trí | Lỗi | Đã sửa |
+|---|---|---|---|---|
+| BLOCKER | 2 | Bảng kết toán chiến đấu, kiểm định (regex 12) | Kẹt ở "Đang mở cuộn da cừu". Bộ macro mới của SillyTavern (`experimental_macro_engine`, bật sẵn) đổi `\{` thành `{` trong regex của thẻ, làm biểu thức có cờ `u` sai cú pháp và cả trang ngừng chạy. Lần sửa khối mã trước chưa chạm tới nguyên nhân này | Viết `\{` `\}` thành `\x7b` `\x7d` ở mọi regex giao diện (10 regex có ký tự này) |
+| MAJOR | 2 | Khung chính văn (regex 8) | Khung ép màu chữ của chủ đề lên cả giấy tờ do AI vẽ: chữ sáng trên giấy sáng ở 4 chủ đề tối, chữ tối trên nền tối ở 2 chủ đề sáng | Đoạn văn theo màu của tờ giấy; giấy nền sáng không khai màu thì dùng chữ nâu đậm; phông trong giấy cũng đổi sang phông đủ tiếng Việt |
+
+Phép thử nay có cả bước macro và bộ lọc CSS của SillyTavern 1.20.1. Chỗ chữ có độ tương phản dưới 4,5: trước 40, sau 0 (6 chủ đề, 3 kiểu giấy).
