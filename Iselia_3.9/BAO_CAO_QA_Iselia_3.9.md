@@ -20,10 +20,10 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
   - thiếu đoạn tuổi và giai đoạn của NPC theo năm: 298, 305; thiếu bản rút gọn: 223;
   - thiếu đoạn riêng cho Tiền Truyện hoặc IF: 70, 73–75, 77, 79, 80.
 
-**[MAJOR] [Hạng mục 6]**
-**[Vị trí]** Cửa sổ nổi 3 trong 1 (script 7), bảng chiến đấu (regex 12)
-**[Mô tả lỗi]** Bản Việt là nền 3.7. Bản gốc 3.9 có thêm đấu trường PVE, Sảnh Anh Hùng mới (khoảng 21.600 chữ Hán) và thanh HP, tô màu trạng thái trong bảng chiến đấu.
-**[Đề xuất sửa]** Dịch và trộn thành đợt sau. Ba phần hiện có vẫn dùng được.
+**[MINOR] [Hạng mục 7]**
+**[Vị trí]** Đấu trường trong cửa sổ nổi (script 7), nhập từ bản lưu
+**[Mô tả lỗi]** Bộ đoán vai trò chiêu thức dựa vào từ khóa nên đôi khi đoán sai, ví dụ Long Tức thành trị liệu (vì có chữ "hồi phục 1 lần"), Đại Trị Liệu thành độc. Quy tắc này lấy nguyên từ bản gốc. Chỉ ảnh hưởng trận mô phỏng, không đụng biến của ván chơi.
+**[Đề xuất sửa]** Chỉnh vai trò trong Xưởng Cấu Trúc, thẻ Kỹ năng & áo nghĩa.
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Tên riêng trong Worldbook
@@ -72,6 +72,20 @@ Trang này dựng lại từ mã gốc 3.9. Phần chữ trùng 3.7 giữ bản 
 | MINOR | 3 | Tên riêng trong trang | Ulcan/Urkan, Dorlheim, Kalandia, Behe/Beebaa, Mesalia, Long Dực, feet | Vulcan, Dorrheim, Calantia, Be Be, Messalia, Long Duệ, thước |
 
 Các mục còn lại có khác bản gốc: Trình kích hoạt kỷ nguyên không bị tắt ở tuyến IF; ô Tên tự lấy tên persona.
+
+### Cửa sổ nổi 3 trong 1 (script 7) và bảng chiến đấu (regex 12) đã lên 3.9
+
+Cửa sổ nổi có thêm đấu trường (191 đơn vị, xưởng cấu trúc, mô phỏng một trận và Monte Carlo), thẻ Sổ cái · Kiểm tra, Anh Linh Điện mới. Mã và kho đơn vị nằm sẵn trong thẻ, bỏ nút tự tải bản cập nhật tiếng Trung. Bảng chiến đấu có thêm thanh HP từng mục tiêu, nhãn trạng thái, khối Áo Nghĩa / Quyền Năng / Pháp Tắc.
+
+| Mức | Hạng mục | Vị trí | Lỗi | Đã sửa |
+|---|---|---|---|---|
+| MAJOR | 6 | Script 7, tổng kết | So chữ "Tuyến phụ" với tiêu đề "tuyến phụ" nên tóm tắt theo nhân vật bị nhập vào tuyến chính | So không phân biệt hoa thường |
+| MAJOR | 6 | Regex 12, nhãn | Bảng cũ không nhận nhãn mà Worldbook dạy AI viết: Công phương, Thủ phương, Chuỗi tiên công, Gieo xúc xắc, Phân Loại, Biến động trạng thái, Trạng thái kèm theo | Nhận nhãn của Worldbook lẫn nhãn cũ, không phân biệt hoa thường |
+| MAJOR | 6 | Regex 12, thanh HP | Bản 3.9 đòi `(Tên HP cũ→mới/tối đa)`, Worldbook mục 253 ghi `Tên HP cũ -> mới` | Nhận cả hai; tối đa lấy từ bảng tổng quan hoặc thẻ kẻ địch. Không tìm được tối đa thì không vẽ thanh |
+| MINOR | 6 | Regex 12, cài đặt | Bản gốc gọi sai cách lưu cài đặt vào biến trò chuyện | Sửa lời gọi |
+| MINOR | 7 | Regex 12, phong cách hắc ám | Tiêu đề khối theo hệ chìm vào nền | Đổi màu chữ |
+
+Mốc 109k / 119k / 134k token trong thẻ Kiểm tra là ước tính, chưa đo trên Worldbook tiếng Việt.
 
 ## 3. Thay đổi trên Worldbook (tệp gốc giữ nguyên)
 
@@ -195,7 +209,7 @@ Script 13 gửi kèm bảng xúc xắc bảo AI viết macro (`@roll`, `@dmg`…
 - Worldbook: 208 mục có mã được so nhánh với bản Trung ở nhiều năm và tuyến. Số mục lệch giảm từ 130 xuống 35, đều do nội dung chưa dịch hoặc diễn đạt khác.
 - Script 10 và 12: 17 phép thử đạt. Script 13: 13 phép thử đạt (tiên công, trúng đích, sát thương, trị liệu, hạ gục, nghỉ dài, quốc chiến). Worldbook đọc trạng thái thế giới: 10/10.
 - Bản đồ định vị đúng các địa danh thử; địa điểm lạ thì không đánh dấu.
-- 14 script chạy thử trong trình duyệt giả lập, 13 không lỗi. Cửa sổ nổi 3 trong 1 chưa thử được vì cần tải pinia, klona, zod từ mạng.
+- 14 script chạy thử trong trình duyệt giả lập, không lỗi. Riêng cửa sổ nổi thử với pinia, klona, zod nạp từ bản cục bộ; khi chơi, script vẫn cần mạng tới jsDelivr để tải ba thư viện này và ảnh nhân vật.
 - **Chưa thử trong SillyTavern thật.**
 
 ### Trang mở đầu 3.9
@@ -210,5 +224,14 @@ Chạy cùng thao tác trên trang gốc tiếng Trung và trang Việt trong Ch
 - Bật tắt 5 DLC và tuyến chính: worldbook đổi đúng mục. 17 Anh Linh đều bật đúng mục.
 - Đặc tính: đổ lại, rút, thay, nâng, hạ, gỡ, tự viết, lưu rồi tải lại đều chạy.
 - 40 đoạn mã không lỗi cú pháp. Không còn chữ Hán trên màn hình.
+
+### Cửa sổ nổi và bảng chiến đấu 3.9
+
+- Đấu trường: 804 trận (764 trận đấu đơn, 40 trận đội) chạy trên bản Trung và bản Việt với cùng hạt giống. Người thắng, số hiệp, sát thương đều trùng khớp.
+- Đấu trường: 4 đội hình có sẵn, nhập nhân vật chính và 3 đồng đội từ bản lưu, 5 thẻ của xưởng, một trận, 500 trận Monte Carlo đều chạy.
+- Cửa sổ nổi: mở đủ 5 thẻ ở khổ máy tính và điện thoại, không còn chữ Hán. Tổng kết và quy hoạch chạy với câu trả lời AI giả lập.
+- Anh Linh Điện nhận đủ 17 Anh Linh từ Worldbook.
+- Bảng chiến đấu: cùng một trận dựng ở hai ngôn ngữ cho 251 phần tử như nhau, lệch 4 chỗ màu nhãn, không ảnh hưởng nội dung. Mẫu theo đúng khuôn mục 253 và mẫu kiểm định hiện đủ.
+- So với thẻ đợt trước: chỉ script 7 và regex 12 thay đổi.
 
 Chưa chạy trong SillyTavern thật.
