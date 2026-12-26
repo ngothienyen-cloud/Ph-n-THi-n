@@ -400,5 +400,5 @@ Thử 18 dạng tin nhắn có khối HTML của preset: trước khi sửa 12 d
 
 - SillyTavern chạy regex của preset trước regex của thẻ. Regex "(20) Hiển thị Phù Du Hậu Trường" mở khối bằng ba dấu backtick không ghi `html`; regex 1 cũ xóa dấu mở này và giữ dấu đóng. Đây là nguyên nhân mất thanh trạng thái.
 - Thử 7 dạng tin nhắn với preset thật: bản cũ mất thanh trạng thái hoặc lộ mã ở 5 dạng; bản hiện tại hiện đủ thanh trạng thái, bảng biến và cuộn kiểm định ở cả 7.
-- Còn lại: nếu AI viết `<phudu_notes>` thụt lề hoặc dính liền chữ trước nó, khung Hậu Trường không hiện đúng (giới hạn của regex preset); thanh trạng thái không bị ảnh hưởng.
+- Preset gốc: khung Hậu Trường hỏng khi `<phudu_notes>` thụt lề hoặc dính chữ, hoặc khi `<story_branches>` phía trước thụt lề. Đã sửa trong bản sao preset `Vi_Dinh_v0.2.4_da_sua.json` (regex "(8) Nhánh truyện" và "(20) Hiển thị Phù Du Hậu Trường"; giao riêng, không lưu trong kho). Thử 12 dạng tin nhắn: preset gốc hỏng 7, bản sửa 0.
 - Mã màu `§c#...§c` do script "Phù Du Văn Sắc (§)" của preset xử lý. Script này chạy đúng trong khung chính văn của thẻ; thấy `§` hiện ra nghĩa là script chưa được bật.
