@@ -1,6 +1,8 @@
 # Báo cáo QA: Đại lục Iselia 3.9
 
-Phạm vi: lời mở đầu, regex, script và metadata được cập nhật lên 3.9. Worldbook là bản dịch của bạn: chỉ sửa các chỗ làm hỏng tính năng và chèn thêm phần 3.9 còn thiếu ở 44 mục (liệt kê ở mục 3).
+Phạm vi: lời mở đầu, regex, script và metadata được cập nhật lên 3.9. Worldbook là bản dịch của bạn: chỉ sửa các chỗ làm hỏng tính năng và chèn thêm phần 3.9 còn thiếu (liệt kê ở mục 3).
+
+**Đính chính sau lần tổng kiểm:** bản báo cáo trước ghi các hạng mục 0, 1, 2, 4, 5, 7 không có lỗi và phần 3.9 đã bù đủ ở 44 mục. Cả hai điều đó sai. Lần tổng kiểm tìm thêm lỗi ở 49 mục Worldbook, 3 regex và 2 script; xem "Tổng kiểm lần cuối" ở cuối mục 3.
 
 ## 1. Kết quả theo QA Prompt (trạng thái sau khi sửa)
 
@@ -15,6 +17,16 @@ Phạm vi: lời mở đầu, regex, script và metadata được cập nhật l
 **[Vị trí]** Đấu trường trong cửa sổ nổi (script 7), nhập từ bản lưu
 **[Mô tả lỗi]** Bộ đoán vai trò chiêu thức dựa vào từ khóa nên đôi khi đoán sai, ví dụ Long Tức thành trị liệu (vì có chữ "hồi phục 1 lần"), Đại Trị Liệu thành độc. Quy tắc này lấy nguyên từ bản gốc. Chỉ ảnh hưởng trận mô phỏng, không đụng biến của ván chơi.
 **[Đề xuất sửa]** Chỉnh vai trò trong Xưởng Cấu Trúc, thẻ Kỹ năng & áo nghĩa.
+
+**[MINOR] [Hạng mục 3]**
+**[Vị trí]** Worldbook 349, ba nhóm `Hiện Trạng Các Nước`, `Cục Diện Bên Ngoài`, `Thời Không Song Song`
+**[Mô tả lỗi]** Schema, thanh trạng thái và script gia tộc đều đọc ba nhóm này, nhưng không mục nào dạy AI ghi chúng. Bản Trung cũng vậy. Ba nhóm sẽ trống trừ khi AI tự ghi hoặc bạn nhập tay.
+**[Đề xuất sửa]** Thêm quy tắc ghi vào 349 nếu muốn dùng. Đây là nội dung mới, không có trong bản gốc.
+
+**[MINOR] [Hạng mục 5]**
+**[Vị trí]** Regex 22, danh sách mục cần tắt khi vào tuyến IF
+**[Mô tả lỗi]** Sáu tên trong danh sách không có mục Worldbook tương ứng. Lấy nguyên từ bản Trung, trang bỏ qua các tên này.
+**[Đề xuất sửa]** Không cần sửa.
 
 **[MINOR] [Hạng mục 3]**
 **[Vị trí]** Worldbook 345
@@ -195,7 +207,7 @@ Mốc 109k / 119k / 134k token trong thẻ Kiểm tra là ước tính, chưa đ
 
 Ghi chú: 21 mục chỉ có từ khóa tiếng Trung (UID 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 356, 357, 360, 361, 366, 5, 6, 7, 8, 9). QA Prompt loại trừ keys[], nên không sửa.
 
-Script 13 gửi kèm bảng xúc xắc bảo AI viết macro (`@roll`, `@dmg`…). Các giao thức xúc xắc 324–326, 329, 331, 332 trong Worldbook vẫn dạy cách tung tay, không bị sửa. Nếu AI trộn hai cách, hãy tắt script 13.
+Script 13 gửi kèm bảng xúc xắc bảo AI viết macro (`@roll`, `@dmg`…). Các giao thức 324–326, 329, 331, 332 trước đây vẫn dạy cách tung tay nên chỏi với script. Lần tổng kiểm đã viết lại theo macro như bản 3.9, không cần tắt script 13 nữa.
 
 ### Phần 3.9 dịch bổ sung (44 mục)
 
@@ -311,6 +323,50 @@ Cách làm cần biết:
 | 321 | [Trình kích hoạt kỷ nguyên] Ba tuyến: Chính tuyến 1497/Chung Yên IF/Tiền truyện 880 | 1 |
 
 Ngoài Worldbook: `Vulkan`, `Ulkan` ở trang mở đầu và `Urkan` ở cửa sổ nổi (3 thẻ quái) cũng đổi thành Vulcan. Định danh nội bộ `ulkan` của bản đồ giữ nguyên vì chỉ mã dùng.
+
+### Tổng kiểm lần cuối: 49 mục Worldbook, 3 regex, 2 script
+
+Lỗi Worldbook dưới đây có sẵn trong tệp dịch; các lần kiểm trước đã bỏ sót. Lỗi regex và script thuộc phần dựng lại cho 3.9.
+
+| Mức | Hạng mục | Vị trí | Lỗi | Đã sửa |
+|---|---|---|---|---|
+| BLOCKER | 5 | WB 322 Trình quản lý nhiệm vụ tuyến chính | Khối tra cứu không nhận ra tên nhiệm vụ, mục tuyến chính không nạp đúng chương | Viết lại khối tra cứu; nhận "Tự chương", số thường, số La Mã, số chữ |
+| BLOCKER | 3 | WB 348 Danh sách biến | 12 đường dẫn thừa dấu cách (`Trạng Thái Cơ Bản. MP.`), AI luôn thấy MP/SP của đồng đội, vật triệu hồi, thú khế ước là 0 | Bỏ dấu cách |
+| BLOCKER | 3 | WB 334 Nhận Điểm Kinh Nghiệm | Công thức bầy đàn nhân Hệ Số Chiến Đấu hai lần | Bỏ một lần nhân |
+| MAJOR | 3 | Regex 22, nghề tự tạo | Ghi cây kỹ năng vào `Cây kỹ năng tùy chỉnh`, nơi khác đọc `Cây Kỹ Năng Tùy Chỉnh`. Phong cách `Thần thuật`, `Hỗn hợp` cũng lệch. Thanh trạng thái đòi tạo lại cây, lên cấp tăng sai xúc xắc | Thống nhất khóa và giá trị |
+| MAJOR | 3 | Regex 22, kỹ năng AI tạo | Dặn AI trả "Ma pháp" nhưng mã so với "Ma Pháp", mọi phép thuật bị xếp thành Kỹ Năng | So không phân biệt hoa thường |
+| MAJOR | 3 | WB 321 | Nhánh Tiền Truyện đọc `Nhịp Cốt Truyện`, script 7 ghi `Nhịp Độ Cốt Truyện`; nhánh IF không in nhịp | Sửa khóa, thêm nhịp cho IF |
+| MAJOR | 3 | Script 14 | Đọc `$flags.Độ Căng Thẳng` không tồn tại, công cụ tra cứu luôn trả rỗng | `Mức Căng Thẳng` |
+| MAJOR | 3 | Script 2, bảng chiến đấu | Không nhận nhãn `Thuộc Tính Cơ Bản`, sáu thuộc tính của kẻ địch bị bỏ | Thêm nhãn |
+| MAJOR | 6 | WB 324, 325, 326, 329, 331, 332 | Dạy tung xúc xắc tay, chỏi với script 13 | Viết lại theo macro `@init @roll @cost @dmg @heal @war` và thẻ nghỉ ngơi |
+| MAJOR | 7 | WB 183–199 Anh Linh | Đại chiêu không xuất thẻ có regex dựng hình | Dạy xuất `<Trình Diễn Áo Nghĩa>`; regex 25 nhận cả `奥义演出` |
+| MAJOR | 3 | WB 196, 323 | Đường dẫn tiếng Trung không tồn tại; khóa thù lao sai với schema | `Điểm Gắn Kết`, `Thù Lao Dự Kiến` |
+| MAJOR | 3 | WB 4 | Thiếu bảng màu, khúc mắc, bí mật, khảo nghiệm mở theo bậc gắn kết | Dịch bổ sung |
+| MAJOR | 3 | WB 85, 296 | Thiếu Pháp Tắc ba giai đoạn của Omnis, HP giai đoạn 3, thẻ thoại, năm mệnh cách | Dịch bổ sung |
+| MAJOR | 3 | WB 287, 288, 289, 292 | Thiếu khốn cảnh Ma tộc, lịch sử 300 năm, bảng chỉ số bảy thống lĩnh, thành thị chín khu, phối hợp chiến thuật; `Kala` lệch với `Kara` | Dịch bổ sung, sửa tên |
+| MAJOR | 3 | WB 321 | Thiếu Hội nghị Liên quân và máy trạng thái Quốc Độ Dưới Lòng Đất | Dịch bổ sung |
+| MAJOR | 3 | WB 69, 73, 202, 216, 317, 334, 335, 347, 348, 349 | Thiếu phái Gar Lowen, sáu thị tộc, hiệu chỉnh chủng tộc, cảnh báo cách ly tiểu thế giới, trưởng thành theo tuổi, quy tắc học đồ, thiết luật dữ liệu dựng sẵn, dòng `[Liên Kết Ảnh]`, hiệu chỉnh in sẵn, ba nhóm kiến văn, quy tắc Bể Thần Minh | Dịch bổ sung |
+| MINOR | 3 | Regex 11 | Đọc `Thời Gian Duy Trì`, thẻ dữ liệu ghi `Thời gian duy trì`, thời hạn vật triệu hồi không hiện | Đọc cả hai |
+| MINOR | 5 | Regex 22 | Nhiệm vụ đầu tiên đặt tên lệch với mục tuyến chính; 4 ký tự hỏng | `Tuyến chính hiện tại · Tự chương`, xóa ký tự hỏng |
+| MINOR | 3 | WB 183, 184, 185, 193, 196 | Biến chat Anh Linh ghi khóa tiếng Trung | `Anh Linh` |
+| MINOR | 6 | WB 105, 129, 159, 161, 172 | Điều kiện ẩn thẻ khi đã nhập đội khác bản Trung, có thể mất thẻ khi đồng đội chưa có chỉ số | Theo điều kiện bản Trung |
+| MINOR | 3 | WB 287, 318, 348, 349 | Mốc phong thần, ngày mặc định và tên `Grenzburg`, `Brenner`, `Oldenan` lệch | Sửa |
+
+Hai tên ta tự dịch, cần bạn duyệt: `Kẻ Dịch Xám` (灰疫者, WB 321) và `Vườn Bồn Cảnh` (盆景园, WB 289).
+
+Không sửa: khoảng 30 mục viết vị giai kiểu `Sử thi` thay vì `Sử Thi`. Các script so không phân biệt hoa thường nên không hỏng gì. Bốn mục DLC Tiền Truyện (283–286) tắt sẵn là đúng, trang mở đầu tự bật.
+
+Ván chơi cũ có nghề tự tạo cần tạo lại cây kỹ năng, vì cây cũ nằm ở khóa sai.
+
+Phép thử của lần này:
+
+- Nhánh mã của các mục vừa sửa: 53/53 đạt (322 với 10 trạng thái nhiệm vụ, 321 với 5 bậc căng thẳng và 3 cờ, 4 với 5 mức gắn kết, 85 với 3 giai đoạn, 317, 348, năm thẻ đồng đội).
+- Lấy đúng khuôn trong 325, 326, 329, 332 chạy qua script 13 rồi vẽ bằng regex 12, 24; thêm áo nghĩa và thoại Ma Vương: 24/24 đạt.
+- Nghề tự tạo từ trang mở đầu sang thanh trạng thái và script thăng cấp, so thẻ cũ với thẻ mới: thẻ cũ sai, thẻ mới đúng.
+- Quét mọi khóa dạng `['…']` và giá trị so sánh trong Worldbook, regex, script để tìm chỗ lệch hoa thường.
+- Chạy lại các bộ thử cũ: 208 mục có mã, 40 đoạn cú pháp, script 8, 10, 12, 13, chuỗi định dạng của SillyTavern, preset Vị Định. Mẫu vẽ 29/31; hai mẫu còn lại không đạt do bộ thử, giống bản trước. Một tình huống preset chèn hàng rào mã lẻ sau thẻ biến vẫn lộ mã, cũng giống bản trước.
+- PNG, JSON và Worldbook rời khớp nhau; công cụ của skill mở được đủ 369 mục.
+- **Vẫn chưa thử trong SillyTavern thật.**
 
 ## 4. Phép kiểm đã chạy
 
